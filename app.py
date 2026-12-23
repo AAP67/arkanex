@@ -450,6 +450,33 @@ def scrape_job_description(url):
     except Exception as e:
         return f"Error scraping job posting: {str(e)}"
 
+CLAUDE_MODEL = "claude-sonnet-5-6"
+# Thinking counts toward this limit, so it needs more room than the visible answer
+MAX_TOKENS = 24000
+
+
+def ask_claude(client, system_prompt, user_prompt):
+    """Send one prompt and return the reply text, skipping thinking blocks."""
+    # Streamed because the SDK requires it for a limit this high
+    with client.messages.stream(
+        model=CLAUDE_MODEL,
+        max_tokens=MAX_TOKENS,
+        system=system_prompt,
+        messages=[{"role": "user", "content": user_prompt}]
+    ) as stream:
+        message = stream.get_final_message()
+    
+    if message.stop_reason == "refusal":
+        raise ValueError("The model declined this request. Try rewording your inputs")
+    if message.stop_reason == "max_tokens":
+        raise ValueError("The reply was cut off. Try fewer questions or shorter inputs")
+    
+    text = "".join(block.text for block in message.content if block.type == "text").strip()
+    if not text:
+        raise ValueError("The model returned an empty reply")
+    return text
+
+
 # Function to generate gap analysis
 def generate_gap_analysis(api_key, company_info, job_info, candidate_info):
     """Analyze candidate resume against JD and identify gaps, strengths, and untested areas."""
@@ -498,14 +525,7 @@ RULES:
 
 Analyze this candidate's fit for the role."""
 
-        message = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=2000,
-            system=system_prompt,
-            messages=[{"role": "user", "content": user_prompt}]
-        )
-        
-        response_text = message.content[0].text.strip()
+        response_text = ask_claude(client, system_prompt, user_prompt)
         
         # Clean markdown
         if response_text.startswith("```"):
@@ -601,14 +621,7 @@ Rubric - Red flags:
 
 Evaluate this answer."""
 
-        message = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=1500,
-            system=system_prompt,
-            messages=[{"role": "user", "content": user_prompt}]
-        )
-        
-        response_text = message.content[0].text.strip()
+        response_text = ask_claude(client, system_prompt, user_prompt)
         
         # Clean markdown
         if response_text.startswith("```"):
@@ -670,14 +683,9 @@ Candidate background:
 
 Write the model answer."""
 
-        message = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=1000,
-            system=system_prompt,
-            messages=[{"role": "user", "content": user_prompt}]
-        )
+        response_text = ask_claude(client, system_prompt, user_prompt)
         
-        return message.content[0].text.strip(), None
+        return response_text, None
         
     except Exception as e:
         return None, f"Model answer error: {str(e)}"
@@ -757,14 +765,7 @@ CONFIRMED STRENGTHS (can test depth but don't over-index):
 {gap_context}
 Generate {num_questions} interview questions now. At least half should target the identified gaps and untested areas."""
 
-        message = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=8000,
-            system=system_prompt,
-            messages=[{"role": "user", "content": user_prompt}]
-        )
-        
-        response_text = message.content[0].text.strip()
+        response_text = ask_claude(client, system_prompt, user_prompt)
         
         # Remove markdown code blocks if present
         if response_text.startswith("```"):
@@ -1146,7 +1147,7 @@ with st.sidebar:
     
     # Share button
     st.subheader("📤 Share This Tool")
-    share_url = "https://arkanex.streamlit.app"  # Update with your actual URL after deployment
+    share_url = "https://arkanex-ai-interviewer.streamlit.app"
     
     if st.button("📋 Copy Share Link", use_container_width=True):
         st.code(share_url, language=None)

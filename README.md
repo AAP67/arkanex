@@ -97,7 +97,7 @@ streamlit run app.py
 
 Click **"🎯 Try Demo"** to see it in action with pre-filled Anthropic Chief of Staff data.
 
-**Stack:** Streamlit · Claude Sonnet 4 (Anthropic) · BeautifulSoup · ReportLab (PDF) · PyPDF2
+**Stack:** Streamlit · Claude Sonnet 5.6 (Anthropic) · BeautifulSoup · ReportLab (PDF) · PyPDF2
 
 ## Built By
 
