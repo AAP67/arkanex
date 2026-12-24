@@ -864,7 +864,7 @@ def generate_pdf(questions, company_info, job_info, question_type):
     
     # Contact info on cover
     story.append(Paragraph("<b>Contact:</b>", styles['Normal']))
-    story.append(Paragraph("Built by Karan Rajpal | Haas MBA '25 | Handshake AI", styles['Normal']))
+    story.append(Paragraph("Built by Karan Rajpal | Founder of Francium | Haas MBA '25", styles['Normal']))
     story.append(Paragraph("📧 karan.rajpal@berkeley.edu | 💼 linkedin.com/in/krajpal", styles['Normal']))
     
     story.append(PageBreak())
@@ -912,7 +912,7 @@ def generate_pdf(questions, company_info, job_info, question_type):
     story.append(Paragraph("Generated with AI-powered interview intelligence for strategic roles", styles['Normal']))
     story.append(Spacer(1, 0.2*inch))
     story.append(Paragraph("<b>Contact:</b>", styles['Normal']))
-    story.append(Paragraph("Built by Karan Rajpal | Haas MBA '25 | Handshake AI", styles['Normal']))
+    story.append(Paragraph("Built by Karan Rajpal | Founder of Francium | Haas MBA '25", styles['Normal']))
     story.append(Paragraph("📧 karan.rajpal@berkeley.edu | 💼 linkedin.com/in/krajpal", styles['Normal']))
     
     doc.build(story)
@@ -1140,7 +1140,7 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("**Questions? Feedback?**")
     st.markdown("Built by Karan Rajpal")
-    st.markdown("Haas MBA '25 | Handshake AI")
+    st.markdown("Founder of Francium | Haas MBA '25")
     st.markdown("📧 [Contact](mailto:karan.rajpal@berkeley.edu) | 💼 [LinkedIn](https://www.linkedin.com/in/krajpal/)")
     
     st.markdown("---")
@@ -2116,7 +2116,7 @@ st.markdown("---")
 st.markdown("""
 <div style='text-align: center; color: #666; padding: 2rem;'>
     <p style='font-size: 1.1rem; margin-bottom: 0.5rem;'><strong>ArkaneX</strong> - Interview Intelligence Platform</p>
-    <p style='margin-bottom: 0.5rem;'>Built by Karan Rajpal | Haas MBA '25 | Handshake AI</p>
+    <p style='margin-bottom: 0.5rem;'>Built by Karan Rajpal | Founder of Francium | Haas MBA '25</p>
     <p style='font-size: 0.9rem;'>
         📧 karan.rajpal@berkeley.edu | 
         💼 <a href='https://www.linkedin.com/in/krajpal/' target='_blank' style='color: #667eea;'>LinkedIn</a> |
